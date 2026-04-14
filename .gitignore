@@ -1,0 +1,9 @@
+# PDFs (linked externally via arXiv)
+*.pdf
+static/pdfs/
+
+# LaTeX source files
+source/
+
+# macOS
+.DS_Store

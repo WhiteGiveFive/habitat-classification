@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habitat Classification from Ground-Level Imagery Using Deep Neural Networks</title>
+  <meta name="description" content="Project page for habitat classification from ground-level imagery using CNNs, Vision Transformers, and supervised contrastive learning on UK Countryside Survey data.">
+  <meta name="keywords" content="habitat classification, environmental monitoring, deep learning, vision transformers, conservation, biodiversity, ground-level imagery">
+  <meta name="author" content="Hongrui Shi, Lisa Norton, Lucy Ridding, Simon Rolph, Tom August, Claire M. Wood, Lan Qie, Petra Bosilj, James M. Brown">
+  <meta property="og:title" content="Habitat Classification from Ground-Level Imagery Using Deep Neural Networks">
+  <meta property="og:description" content="A deep learning study for classifying UK habitats from ground-level imagery using Vision Transformers and supervised contrastive learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="static/images/habitats_all.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Habitat Classification from Ground-Level Imagery Using Deep Neural Networks">
+  <meta name="twitter:description" content="Ground-level habitat classification using Vision Transformers and supervised contrastive learning.">
+  <meta name="twitter:image" content="static/images/habitats_all.png">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Habitat Classification from Ground-Level Imagery Using Deep Neural Networks",
+    "author": [
+      {"@type": "Person", "name": "Hongrui Shi"},
+      {"@type": "Person", "name": "Lisa Norton"},
+      {"@type": "Person", "name": "Lucy Ridding"},
+      {"@type": "Person", "name": "Simon Rolph"},
+      {"@type": "Person", "name": "Tom August"},
+      {"@type": "Person", "name": "Claire M. Wood"},
+      {"@type": "Person", "name": "Lan Qie"},
+      {"@type": "Person", "name": "Petra Bosilj"},
+      {"@type": "Person", "name": "James M. Brown"}
+    ],
+    "datePublished": "2026",
+    "keywords": "habitat classification, environmental monitoring, deep learning, vision transformers, conservation, biodiversity, ground-level imagery"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#">AI-Hab</a>
+      <ul class="nav-links">
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#experts">Experts</a></li>
+        <li><a href="#citation">Citation</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero" aria-labelledby="paper-title">
+      <p class="status">Accepted by Ecological Informatics</p>
+      <h1 id="paper-title">Habitat Classification from Ground-Level Imagery Using Deep Neural Networks</h1>
+      <p class="authors">
+        Hongrui Shi, Lisa Norton, Lucy Ridding, Simon Rolph, Tom August, Claire M. Wood, Lan Qie, Petra Bosilj, James M. Brown
+      </p>
+      <p class="affiliations">
+        University of Lincoln, UK Centre for Ecology &amp; Hydrology, and Maastricht University
+      </p>
+      <div class="button-row" aria-label="Project links">
+        <a class="button primary" href="https://arxiv.org/abs/2507.04017">Paper</a>
+        <a class="button secondary" href="https://github.com/WhiteGiveFive/Habitat-Classification-from-Ground-Level-Imagery">Code</a>
+        <a class="button secondary" href="https://huggingface.co/spaces/aihab-uk/api-usage-demo">Demo</a>
+      </div>
+    </section>
+  </header>
+
+  <main id="main">
+    <section class="teaser" aria-label="Habitat examples">
+      <figure class="figure">
+        <img src="static/images/habitats_all.png" alt="Examples of UKHab level 3 habitats from the Countryside Survey dataset, grouped by coarse habitat classes." width="1920" height="717" loading="eager">
+        <figcaption>
+          Examples of level 3 habitat classes from the UK Countryside Survey dataset, grouped by broader habitat categories.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract" class="section">
+      <div class="wrap narrow">
+        <h2>Abstract</h2>
+        <p>
+          Habitat assessment at local scales is critical for enhancing biodiversity and guiding conservation priorities, but it often relies on expert field surveys that can be costly. This study applies deep neural networks to ground-level habitat imagery from the UK Countryside Survey, covering 18 broad habitat types. We compare convolutional neural networks and Vision Transformers under supervised and supervised contrastive learning paradigms.
+        </p>
+        <p>
+          Vision Transformers consistently outperform state-of-the-art CNN baselines and provide more interpretable scene understanding for ground-level images. Supervised contrastive learning reduces misclassification among visually similar habitats, such as Improved and Neutral Grassland, by learning a more discriminative embedding space. The best model performs on par with experienced ecological experts in classifying habitats from images.
+        </p>
+        <ul class="highlights" aria-label="Research highlights">
+          <li class="highlight"><strong>Ground-level benchmark</strong><span>Habitat classification from nationally sampled Countryside Survey imagery.</span></li>
+          <li class="highlight"><strong>ViT advantage</strong><span>Swin Transformers model broad scene context better than CNN baselines.</span></li>
+          <li class="highlight"><strong>SupCon training</strong><span>Contrastive pretraining helps separate visually similar habitat classes.</span></li>
+          <li class="highlight"><strong>Expert comparison</strong><span>The best model is competitive with experienced ecological specialists.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="method" class="section alt">
+      <div class="wrap">
+        <h2>Method</h2>
+        <p class="lead">
+          The study compares CNN and Swin Transformer backbones, then evaluates standard supervised learning against a two-stage supervised contrastive learning pipeline.
+        </p>
+        <div class="method-grid">
+          <figure class="figure">
+            <img src="static/images/method-cnn-vs-vit.png" alt="Conceptual comparison showing a CNN focusing on local patches and a Vision Transformer attending across the full habitat scene." width="1920" height="1366" loading="lazy">
+            <figcaption>
+              CNNs process local image regions, while Vision Transformers connect visual evidence across the whole ground-level scene.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="static/images/method-sup-vs-supcon.png" alt="Diagram comparing classical supervised learning with supervised contrastive pretraining followed by classifier transfer learning." width="1920" height="1045" loading="lazy">
+            <figcaption>
+              Supervised contrastive learning clusters same-class samples and separates different classes before fitting the final classifier.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="wrap">
+        <h2>Results</h2>
+        <p class="lead">
+          SwinT-B with supervised contrastive learning achieved the strongest overall performance on the Countryside Survey habitat test set.
+        </p>
+        <div class="results-grid" aria-label="SwinT-B with SupCon headline metrics">
+          <div class="metric"><strong>71.53%</strong><span>Top-1 accuracy</span></div>
+          <div class="metric"><strong>90.92%</strong><span>Top-3 accuracy</span></div>
+          <div class="metric"><strong>0.706</strong><span>Weighted F1</span></div>
+          <div class="metric"><strong>0.677</strong><span>MCC</span></div>
+        </div>
+
+        <div class="method-grid">
+          <figure class="figure">
+            <img src="static/images/cam-comparison.png" alt="GradCAM comparison between WRN-50-2 and SwinT-B on habitat images, showing broader activation for the transformer model." width="3130" height="1386" loading="lazy">
+            <figcaption>
+              SwinT-B bases predictions on broader habitat context and is less distracted by field surveyors or equipment.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="static/images/swint-confusion-matrix.png" alt="Confusion matrix for SwinT-B predictions on level 3 habitats in the test set." width="1500" height="1200" loading="lazy">
+            <figcaption>
+              The SwinT-B confusion matrix highlights the most challenging habitat distinctions, including similar grassland classes.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="figure">
+          <img src="static/images/supcon-delta-confusion-matrix.png" alt="Delta confusion matrix comparing supervised contrastive learning against supervised learning for challenging habitat classes." width="1500" height="1200" loading="lazy">
+          <figcaption>
+            SupCon reduces major confusions among challenging habitats, including Improved Grassland, Neutral Grassland, Bracken, and Fen, Marsh, Swamp.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="experts" class="section alt">
+      <div class="wrap">
+        <h2>Human Expert Comparison</h2>
+        <p class="lead">
+          On a stratified 158-image subset, SwinT-B with SupCon is competitive with the strongest human expert on photographic level 3 habitat interpretation.
+        </p>
+        <div class="table-scroll">
+          <table class="comparison">
+            <caption>Performance on the expert-labelled subset.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">SwinT-B (SupCon)</th>
+                <th scope="col">Best Expert</th>
+                <th scope="col">Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Top-1 accuracy</th>
+                <td>63.92%</td>
+                <td>63.69%</td>
+                <td>+0.23%</td>
+              </tr>
+              <tr>
+                <th scope="row">Top-3 accuracy</th>
+                <td>87.34%</td>
+                <td>79.62%</td>
+                <td>+7.72%</td>
+              </tr>
+              <tr>
+                <th scope="row">Weighted F1</th>
+                <td>0.603</td>
+                <td>0.628</td>
+                <td>-0.025</td>
+              </tr>
+              <tr>
+                <th scope="row">MCC vs ground truth</th>
+                <td>0.599</td>
+                <td>0.604</td>
+                <td>-0.005</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="availability" class="section">
+      <div class="wrap two-column">
+        <div>
+          <h2>Data and Code</h2>
+          <p>
+            The training and evaluation code is publicly available under the MIT license. The ground-level photographs and corresponding UKHab labels are not publicly hosted because of UKCEH data privacy policy, but they may be requested from UKCEH under a research licence.
+          </p>
+          <p>
+            Requests for access should be directed to Dr Lisa Norton at <a href="mailto:lrn@ceh.ac.uk">lrn@ceh.ac.uk</a>.
+          </p>
+          <p><a class="button secondary" href="https://github.com/WhiteGiveFive/Habitat-Classification-from-Ground-Level-Imagery">Open Code Repository</a></p>
+        </div>
+        <div class="callout">
+          <h2>Funding</h2>
+          <p>
+            This work was funded by Natural Environment Research Council of UK Research and Innovation, grant number UKRI054.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section alt">
+      <div class="wrap citation">
+        <div class="copy-row">
+          <h2>Citation</h2>
+          <button class="copy-button" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+        </div>
+        <span class="copy-status" aria-live="polite"></span>
+        <pre id="bibtex"><code>@article{shi2026habitat,
+  title = {Habitat Classification from Ground-Level Imagery Using Deep Neural Networks},
+  author = {Shi, Hongrui and Norton, Lisa and Ridding, Lucy and Rolph, Simon and August, Tom and Wood, Claire M. and Qie, Lan and Bosilj, Petra and Brown, James M.},
+  journal = {Ecological Informatics},
+  year = {2026},
+  url = {https://github.com/WhiteGiveFive/Habitat-Classification-from-Ground-Level-Imagery}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        Project page for <em>Habitat Classification from Ground-Level Imagery Using Deep Neural Networks</em>.
+      </p>
+      <p>
+        Adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const copyButton = document.querySelector("[data-copy-target='bibtex']");
+    const copyStatus = document.querySelector(".copy-status");
+
+    if (copyButton && copyStatus) {
+      copyButton.addEventListener("click", async () => {
+        const bibtex = document.getElementById("bibtex").innerText;
+        try {
+          await navigator.clipboard.writeText(bibtex);
+          copyStatus.textContent = "BibTeX copied.";
+        } catch (error) {
+          copyStatus.textContent = "Select the BibTeX text to copy it.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
